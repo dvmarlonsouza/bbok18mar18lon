@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bbok14mar5lon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #00FF00;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 13px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.4),
+                rgba(0, 0, 0, 0.4) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 0%,
+                rgba(0, 0, 0, 0.3) 90%,
+                rgba(0, 0, 0, 0.6) 100%
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            5% { opacity: 0.9; }
+            10% { opacity: 0.95; }
+            15% { opacity: 0.85; }
+            20% { opacity: 0.95; }
+            25% { opacity: 0.9; }
+            30% { opacity: 0.95; }
+            35% { opacity: 0.9; }
+            40% { opacity: 0.95; }
+            45% { opacity: 0.85; }
+            50% { opacity: 0.95; }
+            55% { opacity: 0.9; }
+            60% { opacity: 0.95; }
+            65% { opacity: 0.9; }
+            70% { opacity: 0.95; }
+            75% { opacity: 0.9; }
+            80% { opacity: 0.95; }
+            85% { opacity: 0.85; }
+            90% { opacity: 0.95; }
+            95% { opacity: 0.9; }
+            100% { opacity: 0.95; }
+        }
+
+        body {
+            animation: flicker 0.12s infinite;
+        }
+
+        .glow {
+            text-shadow: 0 0 5px #00FF00, 0 0 10px #00FF00, 0 0 20px #00FF00;
+        }
+
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-frame {
+            border: 3px double #00FF00;
+            padding: 50px;
+            background: rgba(0, 20, 0, 0.8);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.4), inset 0 0 50px rgba(0, 255, 0, 0.1);
+            min-width: 400px;
+            position: relative;
+        }
+
+        .login-frame::before {
+            content: "╔══════════════════════════════════════╗";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00FF00;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .login-frame::after {
+            content: "╚══════════════════════════════════════╝";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00FF00;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .login-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 8px;
+            border-bottom: 2px solid #00FF00;
+            padding-bottom: 20px;
+        }
+
+        .system-info {
+            font-size: 11px;
+            color: #FFFFFF;
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            background: rgba(0, 50, 0, 0.3);
+            padding: 15px;
+            border-left: 3px solid #00FF00;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: #001100;
+            border: 2px solid #005500;
+            color: #00FF00;
+            padding: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            outline: none;
+            letter-spacing: 3px;
+        }
+
+        .input-group input:focus {
+            border-color: #00FF00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(180deg, #003300 0%, #001100 100%);
+            border: 2px solid #00FF00;
+            color: #00FF00;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transition: all 0.3s;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: "[ ";
+            position: absolute;
+            left: 20px;
+        }
+
+        .login-btn::after {
+            content: " ]";
+            position: absolute;
+            right: 20px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(180deg, #00FF00 0%, #008800 100%);
+            color: #000000;
+            box-shadow: 0 0 30px #00FF00;
+        }
+
+        .error-msg {
+            color: #FF0000;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            min-height: 20px;
+            text-shadow: 0 0 10px #FF0000;
+        }
+
+        #dashboard {
+            display: none;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border: 2px solid #00FF00;
+            padding: 20px;
+            background: rgba(0, 30, 0, 0.5);
+            position: relative;
+        }
+
+        .header::before {
+            content: ">>> SYSTEM ACCESS GRANTED <<<";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000000;
+            padding: 0 20px;
+            font-size: 11px;
+            color: #FFFFFF;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            letter-spacing: 6px;
+        }
+
+        .header-info {
+            font-size: 11px;
+            color: #FFFFFF;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        .blocks-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .block {
+            width: 200px;
+            height: 320px;
+            border: 3px solid #00FF00;
+            background: linear-gradient(180deg, rgba(0, 40, 0, 0.8) 0%, rgba(0, 10, 0, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            padding-top: 30px;
+        }
+
+        .block::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00FF00, transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .block::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+            transition: left 0.8s;
+        }
+
+        .block:hover::after {
+            left: 100%;
+        }
+
+        .block:hover {
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.6), inset 0 0 30px rgba(0, 255, 0, 0.2);
+            transform: translateY(-8px) scale(1.02);
+            border-color: #FFFFFF;
+        }
+
+        .block-header {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #005500;
+            margin-bottom: 20px;
+        }
+
+        .block-title {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .block-content {
+            font-size: 12px;
+            text-align: center;
+            padding: 0 20px;
+            color: #FFFFFF;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .block-meta {
+            position: absolute;
+            bottom: 20px;
+            font-size: 10px;
+            color: #008800;
+            text-align: center;
+            width: 100%;
+        }
+
+        .block-id {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 9px;
+            color: #005500;
+        }
+
+        /* Block Error Message - Inside the block */
+        .block-error {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #FF0000;
+            padding: 15px 10px;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+            text-align: center;
+            width: 90%;
+        }
+
+        .block-error-text {
+            color: #FF0000;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #FF0000;
+            line-height: 1.4;
+        }
+
+        .list-page {
+            display: none;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .terminal-window {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 3px solid #00FF00;
+            background: rgba(0, 20, 0, 0.95);
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.3), inset 0 0 100px rgba(0, 255, 0, 0.05);
+        }
+
+        .terminal-header {
+            background: linear-gradient(180deg, #003300 0%, #001100 100%);
+            padding: 15px 20px;
+            border-bottom: 2px solid #00FF00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-title {
+            font-size: 14px;
+            letter-spacing: 4px;
+        }
+
+        .terminal-controls {
+            font-size: 11px;
+            color: #FFFFFF;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #003300;
+            transition: all 0.3s;
+        }
+
+        .data-row:hover {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 3px solid #00FF00;
+            padding-left: 12px;
+        }
+
+        .data-row:last-child {
+            border-bottom: 1px solid #005500;
+        }
+
+        .data-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .data-primary {
+            font-size: 13px;
+            color: #00FF00;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .data-secondary {
+            font-size: 11px;
+            color: #FFFFFF;
+            opacity: 0.8;
+        }
+
+        .data-status {
+            font-size: 10px;
+            color: #008800;
+            margin-top: 4px;
+        }
+
+        .action-btn {
+            background: #001100;
+            border: 2px solid #005500;
+            color: #00FF00;
+            padding: 8px 25px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .action-btn::before {
+            content: "[";
+            position: absolute;
+            left: 8px;
+        }
+
+        .action-btn::after {
+            content: "]";
+            position: absolute;
+            right: 8px;
+        }
+
+        .action-btn:hover {
+            background: #00FF00;
+            color: #000000;
+            border-color: #00FF00;
+            box-shadow: 0 0 15px #00FF00;
+        }
+
+        .terminal-footer {
+            padding: 20px;
+            border-top: 1px solid #003300;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid #FFFFFF;
+            color: #FFFFFF;
+            padding: 8px 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #FFFFFF;
+            color: #000000;
+        }
+
+        .terminal-stats {
+            font-size: 10px;
+            color: #005500;
+        }
+
+        /* Admin Error - Full width, thin height, NO BLINK, fixed for list pages */
+        .admin-error {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            background: #000000;
+            border-top: 4px solid #FF0000;
+            border-bottom: 4px solid #FF0000;
+            padding: 20px 20px;
+            z-index: 9999;
+            box-shadow: 0 0 80px rgba(255, 0, 0, 0.9), inset 0 0 60px rgba(255, 0, 0, 0.3);
+            text-align: center;
+            width: 100vw;
+        }
+
+        .admin-error-text {
+            color: #FF0000;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px #FF0000, 0 0 20px #FF0000, 0 0 30px #FF0000;
+        }
+
+        .admin-error-sub {
+            color: #FFFFFF;
+            font-size: 11px;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #001100;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #005500;
+            border: 1px solid #00FF00;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00FF00;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="admin-error" class="admin-error">
+        <div class="admin-error-text">EXECUTE AS ADMINISTRATOR</div>
+        <div class="admin-error-sub">Insufficient privileges to access this resource</div>
+    </div>
+
+    <div id="login-screen">
+        <div class="login-frame">
+            <div class="system-info">
+                SYSTEM: bbok14mar5lon_v2.4.1<br>
+                STATUS: SECURE CONNECTION ESTABLISHED<br>
+                PROTOCOL: SSH-256 ENCRYPTED
+            </div>
+            <div class="login-title glow">БАЗА ДАННЫХ</div>
+            <div class="input-group">
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" maxlength="6" placeholder="••••••">
+            </div>
+            <button class="login-btn" onclick="checkLogin()">ВЫПОЛНИТЬ</button>
+            <div class="error-msg" id="login-error"></div>
+        </div>
+    </div>
+
+    <div id="dashboard">
+        <div class="header">
+            <h1 class="glow">// DATABASE :: ACCESS GRANTED //</h1>
+            <div class="header-info">
+                USER: root | SESSION: ACTIVE | ENCRYPTION: ENABLED<br>
+                Server time: <span id="server-time"></span>
+            </div>
+        </div>
+        <div class="blocks-container">
+            <div class="block" onclick="openGoogle()">
+                <div class="block-id">ID: 001</div>
+                <div class="block-header">
+                    <div class="block-title glow">GOOGLE</div>
+                </div>
+                <div class="block-content">
+                    [LOGINS]<br><br>
+                    Email accounts database<br>
+                    9 records found
+                </div>
+                <div class="block-meta">STATUS: ACTIVE<br>LAST UPDATE: 2026-03-29</div>
+            </div>
+            <div class="block" onclick="openInstagram()">
+                <div class="block-id">ID: 002</div>
+                <div class="block-header">
+                    <div class="block-title glow">INSTAGRAM</div>
+                </div>
+                <div class="block-content">
+                    [USERS]<br><br>
+                    Profile database<br>
+                    4 records found
+                </div>
+                <div class="block-meta">STATUS: ACTIVE<br>LAST UPDATE: 2026-03-29</div>
+            </div>
+            <div class="block" onclick="openTikTok()">
+                <div class="block-id">ID: 003</div>
+                <div class="block-header">
+                    <div class="block-title glow">TIKTOK</div>
+                </div>
+                <div class="block-content">
+                    [USERS]<br><br>
+                    User accounts database<br>
+                    1 record found
+                </div>
+                <div class="block-meta">STATUS: ACTIVE<br>LAST UPDATE: 2026-03-29</div>
+            </div>
+            
+            <!-- Telegram Block with inline error -->
+            <div class="block" onclick="showBlockError('telegram-error')">
+                <div class="block-id">ID: 004</div>
+                <div class="block-header">
+                    <div class="block-title glow">TELEGRAM</div>
+                </div>
+                <div class="block-content">
+                    links & bots<br><br>
+                    Encrypted channel list<br>
+                    Restricted access
+                </div>
+                <div class="block-meta">STATUS: LOCKED<br>REQUIRES: ADMIN</div>
+                
+                <!-- Error message inside the block -->
+                <div id="telegram-error" class="block-error">
+                    <div class="block-error-text">EXECUTE AS ADMINISTRATOR</div>
+                </div>
+            </div>
+            
+            <!-- 23021RAAE6 Block with inline error -->
+            <div class="block" onclick="showBlockError('raae-error')">
+                <div class="block-id">ID: 23021RAAE6</div>
+                <div class="block-header">
+                    <div class="block-title glow">23021RAAE6</div>
+                </div>
+                <div class="block-content">
+                    Juazeiro do Norte<br>
+                    Terra do Padre Cícero<br><br>
+                    7°12'47"S 39°18'55"W
+                </div>
+                <div class="block-meta">STATUS: CLASSIFIED<br>ACCESS: DENIED</div>
+                
+                <!-- Error message inside the block -->
+                <div id="raae-error" class="block-error">
+                    <div class="block-error-text">EXECUTE AS ADMINISTRATOR</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="google-page" class="list-page">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-title">// GOOGLE :: LOGIN DATABASE //</div>
+                <div class="terminal-controls">[SECURE]</div>
+            </div>
+            <div class="terminal-body">
+                <div class="data-table">
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">mariilourdes2610@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-28</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">marlonlendario7@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-27</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">dionato10@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-26</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">profza7laui@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-25</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">yag.ox019@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-24</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">mogal15@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-23</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">gabbzt.t@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-22</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">rdrogd00@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-21</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">proslo.ti@gmail.com</div>
+                            <div class="data-status">STATUS: VERIFIED | LAST LOGIN: 2026-03-20</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">ENTER</button>
+                    </div>
+                </div>
+            </div>
+            <div class="terminal-footer">
+                <a href="#" class="back-btn" onclick="goBack()">← RETURN</a>
+                <div class="terminal-stats">9 RECORDS | ENCRYPTED</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="instagram-page" class="list-page">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-title">// INSTAGRAM :: USERS DATABASE //</div>
+                <div class="terminal-controls">[SECURE]</div>
+            </div>
+            <div class="terminal-body">
+                <div class="data-table">
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">@mariamaril1</div>
+                            <div class="data-secondary">Password: ************</div>
+                            <div class="data-status">STATUS: ACTIVE</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">VIEW</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">@8_prosto_sanya_8</div>
+                            <div class="data-secondary">Password: ********</div>
+                            <div class="data-status">STATUS: ACTIVE</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">VIEW</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">@e.yagokeil</div>
+                            <div class="data-secondary">Password: ********</div>
+                            <div class="data-status">STATUS: ACTIVE</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">VIEW</button>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">@1333333</div>
+                            <div class="data-secondary">Password: ******************</div>
+                            <div class="data-status">STATUS: ACTIVE</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">VIEW</button>
+                    </div>
+                </div>
+            </div>
+            <div class="terminal-footer">
+                <a href="#" class="back-btn" onclick="goBack()">← RETURN</a>
+                <div class="terminal-stats">4 RECORDS | ENCRYPTED</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tiktok-page" class="list-page">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-title">// TIKTOK :: USERS DATABASE //</div>
+                <div class="terminal-controls">[SECURE]</div>
+            </div>
+            <div class="terminal-body">
+                <div class="data-table">
+                    <div class="data-row">
+                        <div class="data-info">
+                            <div class="data-primary">@mariamaril1</div>
+                            <div class="data-status">STATUS: ACTIVE</div>
+                        </div>
+                        <button class="action-btn" onclick="showAdminError()">VIEW</button>
+                    </div>
+                </div>
+            </div>
+            <div class="terminal-footer">
+                <a href="#" class="back-btn" onclick="goBack()">← RETURN</a>
+                <div class="terminal-stats">1 RECORD | ENCRYPTED</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminErrorTimeout;
+        let blockErrorTimeouts = {};
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('server-time').textContent = now.toISOString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function checkLogin() {
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('login-error');
+            
+            if (password === '000999') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                errorDiv.textContent = '';
+            } else {
+                errorDiv.textContent = 'ERROR: INVALID PASSWORD';
+                setTimeout(() => {
+                    errorDiv.textContent = '';
+                }, 3000);
+            }
+        }
+
+        // Show error inside specific block (for Telegram and 23021RAAE6)
+        function showBlockError(errorId) {
+            const errorDiv = document.getElementById(errorId);
+            errorDiv.style.display = 'block';
+            
+            clearTimeout(blockErrorTimeouts[errorId]);
+            blockErrorTimeouts[errorId] = setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Show error fixed on screen (for list page buttons)
+        function showAdminError() {
+            const errorDiv = document.getElementById('admin-error');
+            errorDiv.style.display = 'block';
+            
+            clearTimeout(adminErrorTimeout);
+            adminErrorTimeout = setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        function openGoogle() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('google-page').style.display = 'block';
+        }
+
+        function openInstagram() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('instagram-page').style.display = 'block';
+        }
+
+        function openTikTok() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('tiktok-page').style.display = 'block';
+        }
+
+        function goBack() {
+            document.getElementById('google-page').style.display = 'none';
+            document.getElementById('instagram-page').style.display = 'none';
+            document.getElementById('tiktok-page').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkLogin();
+            }
+        });
+    </script>
+</body>
+</html>
